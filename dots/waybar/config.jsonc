@@ -1,0 +1,100 @@
+// -*- mode: jsonc -*-
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 10, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    "margin-top": 0,
+    "margin-bottom": -60,
+    "modules-left": [
+        "clock",
+        "mpris"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "custom/bluetooth",
+        "network",
+        "battery"
+    ],
+    "hyprland/workspaces": {
+        "all-outputs": false, // Her monitörün sadece kendi workspace'lerini göstermesini sağlar
+        "active-only": false,
+        "persistent-workspaces": {
+            "HDMI-A-1": [1, 2, 3, 4, 5], // Ana monitörde kalıcı olarak 1-5 arası görünecek
+            "eDP-1": [6, 7, 8, 9, 10]    // Laptop ekranında kalıcı olarak 6-10 arası görünecek
+        }
+    },
+
+    "mpris": {
+        "format": " {title}",
+        "max-length": 25
+    },
+
+    "custom/spacer": {
+        "format": " ",
+        "tooltip": false
+    },
+
+    "custom/media": {
+        "format": " {}",
+        "exec": "playerctl metadata xesam:title",
+        "tooltip": false,
+        "max-length": 25,
+        "interval": 1,
+        "on-click": "playerctl "
+    },
+
+    "tray": {
+        "spacing": 20
+    },
+
+    "hyprland/window": {
+        "format": "{initialTitle}",
+        "rewrite": {
+            "(.+)": "$1",
+            "": "Masaüstü"
+        },
+        "separate-outputs": true
+    },
+
+    "clock": {
+        "format": "{:L%H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    },
+
+    "battery": {
+        "format": "{icon}",
+        "format-full": "{icon}",
+        "format-icons": ["", "", "", "", ""],
+        "states": { "warning": 30, "critical": 15 },
+        "tooltip-format": "%{capacity} · {timeTo}"
+    },
+
+    "network": {
+        "format-wifi": "󰤢",
+        "format-disconnected": "󰤭",
+        "tooltip-format": "{essid}  ·  {signaldBm}dBm  ·  {ipaddr}"
+    },
+
+    "custom/bluetooth": {
+        "exec": "$HOME/.config/waybar/scripts/bluetooth.sh",
+        "interval": 5,
+        "on-click": "$HOME/.config/rofi/bluetooth-menu.sh"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": {
+            "default": ["", "", "", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-scroll-up": "~/scripts/sound.sh --inc",
+        "on-scroll-down": "~/scripts/sound.sh --dec"
+    }
+}

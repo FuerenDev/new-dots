@@ -1,0 +1,26 @@
+@define-color center-bg                 alpha(@bg0, 0.8);
+@define-color notification-bg           @bg0;
+@define-color center-notification-bg    @bg2;
+@define-color background                alpha(@bg0, 1);
+@define-color background-alt            @bg2;
+@define-color text                      @fg0;
+@define-color text-alt                  @fg1;
+@define-color selected                  alpha(@text-alt, .4);
+@define-color hover                     alpha(@selected, .4);
+@define-color urgent                    @text-alt;
+
+@define-color bg0          #202327;
+@define-color bg1          #1d2022;
+@define-color bg2          #2a2e33;
+@define-color bg3          #313538;
+@define-color bg4          #3b3f44;
+@define-color accent       #b4d5fb;
+@define-color accent-dim   rgba(180, 213, 251, 0.15);
+@define-color fg0          #f0f7fe;
+@define-color fg1          #a0a8b0;
+@define-color fg2          #5a6168;
+@define-color red          #f4b1ab;
+@define-color green        #9add9e;
+@define-color yellow       #fbdb8a;
+@define-color cyan         #82cae7;
+@define-color border       rgba(255, 255, 255, 0.08);

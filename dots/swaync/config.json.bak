@@ -1,0 +1,50 @@
+{
+  "positionX": "center",
+  "positionY": "top",
+  "control-center-margin-top": -500,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-left": 0,
+  "notification-icon-size": 48,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "timeout": 5,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "control-center-width": 380,
+  "control-center-height": 600,
+  "notification-window-width": 360,
+  "keyboard-shortcuts": true,
+  "image-visibility": "always",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+  "widgets": [
+    "inhibitors",
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Bildirimler",
+      "clear-all-button": true,
+      "button-text": "Temizle"
+    },
+    "dnd": {
+      "text": "Rahatsız Etme"
+    },
+    "inhibitors": {
+      "text": "İnhibitörler",
+      "button-text": "Temizle",
+      "active-inhibitor-group-spacing": 8
+    },
+    "notifications": {
+      "notifications-visibility": true,
+      "popup-notifications": true,
+      "position": "top"
+    }
+  }
+}

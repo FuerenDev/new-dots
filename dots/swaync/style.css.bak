@@ -1,0 +1,377 @@
+/* ── Renk değişkenleri ─────────────────────────────── */
+@define-color bg0          #202327;
+@define-color bg1          #1d2022;
+@define-color bg2          #2a2e33;
+@define-color bg3          #313538;
+@define-color bg4          #3b3f44;
+@define-color accent       #b4d5fb;
+@define-color accent-dim   rgba(180, 213, 251, 0.15);
+@define-color fg0          #f0f7fe;
+@define-color fg1          #a0a8b0;
+@define-color fg2          #5a6168;
+@define-color red          #f4b1ab;
+@define-color green        #9add9e;
+@define-color yellow       #fbdb8a;
+@define-color cyan         #82cae7;
+@define-color border       rgba(255, 255, 255, 0.08);
+/* gtk-dark swaync theme */
+
+* {
+  all: unset;
+  font-family: "Rubik", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+  font-size: 13px;
+  transition: 150ms ease;
+}
+
+
+/* ── Bildirim popup penceresi ──────────────────────── */
+.notification-row {
+  outline: none;
+  margin-top: 0;
+  padding: 4px 0;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+  opacity: 1;
+}
+
+.notification-row .notification-background {
+  background-color: @bg0;
+  border: 1px solid @border;
+  border-radius: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.notification-row .notification-background:hover {
+  background-color: @bg2;
+}
+
+.notification {
+  background-color: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Taşıyıcı ana kutu */
+.notification-content {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* İkonun etrafındaki kutuyu ve ikonu sağa doğru itmeye zorla */
+image.notification-icon,
+.notification-icon,
+.notification-default-image {
+  margin-right: 25px; /* !important ile tüm yasakları deliyoruz */
+  padding-right: 10px;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Yazıların olduğu ana bloğu bul ve soldan boşluk ver */
+.notification-text,
+.notification-info-box {
+  margin-left: 20px;
+}
+
+/* Başlık ve içeriği kapsayan iç kutu */
+.notification-text-box {
+  padding-left: 10px;
+}
+
+.notification .notification-default-action {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+/* Başlık */
+.notification-header {
+  padding: 0;
+  margin-bottom: 4px;
+  padding-left: 5px;
+}
+
+.app-name {
+  color: @accent;
+  padding-left: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-icon {
+  -gtk-icon-size: 18px;
+}
+
+.notification-info-box {
+  margin-left: 8px;
+}
+
+/* İlerleme Çubuğu (Progress Bar) Stili */
+.notification progressbar {
+  margin-top: 10px;
+  background-color: @bg3;
+  border-radius: 6px;
+  min-height: 6px;
+  border: none;
+  box-shadow: none;
+}
+
+.notification progressbar trough {
+  background-color: @bg3;
+  border-radius: 6px;
+  min-height: 6px;
+  border: none;
+}
+
+.notification progressbar progress,
+.notification progressbar trough progress {
+  background-color: @accent;
+  background-image: none; /* GTK'nın varsayılan gri gradyanını sıfırlar */
+  border-radius: 6px;
+  min-height: 6px;
+  border: none;
+}
+
+/* Urgency renkleri */
+.notification-row.low .notification-background {
+  border-left: 3px solid @fg2;
+}
+
+.notification-row.normal .notification-background {
+  border-left: 3px solid @accent;
+}
+
+.notification-row.critical .notification-background {
+  border: 1px solid rgba(244, 177, 171, 0.5);
+  border-left: 4px solid @red;
+  background-color: rgba(244, 177, 171, 0.1);
+}
+
+.notification-row.critical .notification-background:hover {
+  background-color: rgba(244, 177, 171, 0.18);
+}
+
+.notification-row.critical .summary {
+  color: @red;
+}
+
+.notification-row.critical .app-name {
+  color: @red;
+  opacity: 0.8;
+}
+
+.notification-row.critical .close-button {
+  background-color: rgba(244, 177, 171, 0.2);
+  color: @red;
+}
+
+.notification-row.critical .close-button:hover {
+  background-color: @red;
+  color: @bg0;
+}
+
+/* Kapatma butonu */
+.close-button {
+  background-color: @bg3;
+  color: @fg1;
+  border-radius: 9999px;
+  padding: 2px;
+  margin: 0;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.close-button:hover {
+  background-color: @red;
+  color: @bg0;
+}
+
+/* Aksiyon butonları */
+.notification-action {
+  background-color: @bg2;
+  color: @fg0;
+  border: 1px solid @border;
+  border-radius: 8px;
+  padding: 5px 12px;
+  margin: 6px 4px 0 0;
+  font-size: 12px;
+}
+
+.notification-action:hover {
+  background-color: @bg3;
+  color: @fg0;
+}
+
+.notification-action:first-child {
+  background-color: @accent-dim;
+  color: @accent;
+  border-color: rgba(180, 213, 251, 0.3);
+}
+
+.notification-action:first-child:hover {
+  background-color: rgba(180, 213, 251, 0.25);
+}
+
+/* ── Kontrol Paneli (Control Center) ──────────────── */
+.control-center {
+  background-color: @bg0;
+  border: 1px solid @border;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: none;
+  color: @fg0;
+}
+
+.control-center-list {
+  background-color: transparent;
+}
+
+.control-center-list-placeholder {
+  color: @fg2;
+  font-size: 13px;
+}
+
+/* Başlık widget */
+.widget-title {
+  background-color: transparent;
+  padding: 4px 8px 8px;
+  margin: 0;
+  border-bottom: 1px solid @border;
+}
+
+.widget-title > label {
+  color: @fg0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.widget-title > button {
+  background-color: @bg2;
+  color: @fg1;
+  border: 1px solid @border;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.widget-title > button:hover {
+  background-color: @bg3;
+  color: @fg0;
+}
+
+/* DND widget */
+.widget-dnd {
+  background-color: transparent;
+  padding: 10px 8px;
+  border-bottom: 1px solid @border;
+}
+
+.widget-dnd > label {
+  color: @fg0;
+  font-size: 13px;
+}
+
+.widget-dnd > switch {
+  background-color: @bg3;
+  border-radius: 9999px;
+  border: none;
+  min-width: 40px;
+  min-height: 20px;
+}
+
+.widget-dnd > switch:checked {
+  background-color: @accent;
+}
+
+.widget-dnd > switch slider {
+  background-color: @fg1;
+  border-radius: 9999px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 2px;
+}
+
+.widget-dnd > switch:checked slider {
+  background-color: @bg0;
+}
+
+/* İnhibitörler widget */
+.widget-inhibitors {
+  background-color: transparent;
+  padding: 10px 8px;
+  border-bottom: 1px solid @border;
+}
+
+.widget-inhibitors > label {
+  color: @fg0;
+  font-size: 13px;
+}
+
+.widget-inhibitors > button {
+  background-color: @bg2;
+  color: @fg1;
+  border: 1px solid @border;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.widget-inhibitors > button:hover {
+  background-color: @bg3;
+}
+
+/* Kontrol panelindeki bildirim listesi */
+.control-center .notification-row {
+  padding: 3px 0;
+}
+
+.control-center .notification-row .notification-background {
+  background-color: @bg1;
+  border-radius: 10px;
+}
+
+.control-center .notification-row .notification-background:hover {
+  background-color: @bg2;
+}
+
+.control-center .notification {
+  border-radius: 10px;
+  padding: 12px;
+  background-color: transparent;
+  border: none;
+}
+
+.control-center .notification-row.critical .notification-background {
+  border: 1px solid rgba(244, 177, 171, 0.5);
+  border-left: 4px solid @red;
+  background-color: rgba(244, 177, 171, 0.1);
+}
+
+.control-center .notification-row.critical .notification-background:hover {
+  background-color: rgba(244, 177, 171, 0.18);
+}
+
+.control-center .notification-row.normal .notification-background {
+  border-left: 3px solid @accent;
+}
+
+.control-center .notification-row.low .notification-background {
+  border-left: 3px solid @fg2;
+}
+
+/* ── Popup bildirimleri ────────────────────────────── */
+.floating-notifications {
+  background-color: transparent;
+}
+
+.blank-window {
+  background-color: transparent;
+}
